@@ -15,5 +15,6 @@ export const paths = {
     account: '/dashboard/account',
     resources: '/dashboard/resources',
     dimensions: '/dashboard/dimensions',
+    availability: '/dashboard/availability',
   },
 };
