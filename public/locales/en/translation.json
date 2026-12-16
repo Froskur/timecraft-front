@@ -7,7 +7,8 @@
     "Home": "Home",
     "Account": "Account",
     "Resources": "Resources",
-    "Dimensions": "Dimensions"
+    "Dimensions": "Dimensions",
+    "Availability": "Availability"
   },
   "login": {
     "noaccaunt": "Don't have an account?",
@@ -33,7 +34,7 @@
   "home": {
     "label1": "Welcome to",
     "label2": "TimeCraft",
-    "about": "Manage your account, resources and dimensions. Scheduling and bookings come next."
+    "about": "Manage your account, resources, dimensions and availability. Client booking comes next."
   },
   "directories": {
     "account": {
@@ -47,6 +48,10 @@
     "dimensions": {
       "description": "Optional axes and their values (organization, location, role…).",
       "api": "/v1/dimensions and /v1/dimensions/{id}/values"
+    },
+    "availability": {
+      "description": "Work rules, breaks/blocks and free intervals for a resource.",
+      "api": "/v1/availability/rules, /blocks, /free"
     }
   }
 }

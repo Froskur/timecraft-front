@@ -6,10 +6,11 @@
  *
  * Usage: PORT=3100 node scripts/serve.mjs
  * Env:   BACKEND_URL=https://back.timecraft.meditum.eu (default)
+ *        Local free-time API: BACKEND_URL=http://127.0.0.1:8444
  */
+import fs from 'node:fs';
 import http from 'node:http';
 import https from 'node:https';
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -70,18 +71,14 @@ function proxyToBackend(req, res) {
   const headers = { ...req.headers, host: target.host };
   delete headers['accept-encoding'];
 
-  const proxyReq = transport.request(
-    target,
-    { method: req.method, headers },
-    (proxyRes) => {
-      const outHeaders = { ...proxyRes.headers };
-      // Ensure browser can read proxied JSON from same origin
-      delete outHeaders['access-control-allow-origin'];
-      delete outHeaders['access-control-allow-credentials'];
-      res.writeHead(proxyRes.statusCode || 502, outHeaders);
-      proxyRes.pipe(res);
-    }
-  );
+  const proxyReq = transport.request(target, { method: req.method, headers }, (proxyRes) => {
+    const outHeaders = { ...proxyRes.headers };
+    // Ensure browser can read proxied JSON from same origin
+    delete outHeaders['access-control-allow-origin'];
+    delete outHeaders['access-control-allow-credentials'];
+    res.writeHead(proxyRes.statusCode || 502, outHeaders);
+    proxyRes.pipe(res);
+  });
 
   proxyReq.on('error', (err) => {
     console.error('Proxy error:', err.message);
