@@ -1,6 +1,5 @@
 import { ElementType } from 'react';
 import {
-  PiCalendarBlankDuotone,
   PiSquaresFourDuotone,
   PiStarDuotone,
   PiTreeStructureDuotone,
@@ -50,11 +49,6 @@ export const menu: MenuItem[] = [
         name: 'Dimensions',
         href: paths.dashboard.dimensions,
         icon: PiTreeStructureDuotone,
-      },
-      {
-        name: 'Availability',
-        href: paths.dashboard.availability,
-        icon: PiCalendarBlankDuotone,
       },
     ],
   },
