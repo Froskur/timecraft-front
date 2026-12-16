@@ -71,10 +71,6 @@ const router = createBrowserRouter([
         path: paths.dashboard.dimensions,
         element: LazyPage(() => import('@/pages/dashboard/dimensions')),
       },
-      {
-        path: paths.dashboard.availability,
-        element: LazyPage(() => import('@/pages/dashboard/availability')),
-      },
     ],
   },
 ]);
